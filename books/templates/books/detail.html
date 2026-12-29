@@ -1,0 +1,15 @@
+{% extends "books/base.html" %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<h2>{{ book.title }}</h2>
+<p>Category: {{ book.category.name }}</p>
+<p>Price: Rs. {{ book.price }}</p>
+<p>{% if book.stock > 0 %}In stock{% else %}Sold out{% endif %}</p>
+
+{% if perms.books.change_book %}
+    <a href="{% url 'books:edit' book.id %}">Edit</a>
+{% endif %}
+{% endblock %}
+

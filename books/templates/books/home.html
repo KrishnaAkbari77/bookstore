@@ -1,0 +1,21 @@
+{% extends "books/base.html"%}
+
+{% block content%}
+
+<form method="get">
+    <input name="q" value="{{ search }}" placeholder="Search books">
+    <button>Search</button>
+</form>
+
+<ul>
+    {% for book in books %}
+        <li>
+            <a href="{% url 'books:detail' book.id %}">{{ book.title }}</a>
+            - Rs. {{ book.price }}
+            {% if book.price < 400 %}<b>Offer!</b>{% endif %}
+        </li>
+    {% empty %}
+        <li>No books yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
