@@ -13,3 +13,9 @@ class BookSerializer(serializers.ModelSerializer):
         if value <= 0:
             raise serializers.ValidationError("Price must be more than 0")
         return value
+        
+    # 1. Same title rule as the form
+    def validate_title(self, value):
+        if len(value) < 3:
+            raise serializers.ValidationError("Title must have at least 3 letters")
+        return value

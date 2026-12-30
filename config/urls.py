@@ -16,17 +16,16 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path,include
+from core.views import redis_test, place_order
+from books.views import cached_books
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("accounts/", include("accounts.urls")),
+    path("api/books/", cached_books),
     path("",include("books.urls")),
     path("api/v1/", include("books.api_urls")),
+    path("redis/", redis_test),
+    path("order/", place_order),    
 ]
 
-
-# $login = @{username="jungkook"; password="Jeonjungkook@97"}
-# $r = Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/api/v1/token/" -Body $login
-
-# $book = @{title="DRF Guide"; price=500; stock=5; category=1}
-# Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/api/v1/books/" -Headers @{Authorization="Token $($r.token)"} -Body $book

@@ -6,6 +6,16 @@ from django.shortcuts import get_object_or_404, redirect, render
 from .forms import BookForm
 from .models import Book
 
+from django.core.cache import cache
+from django.http import JsonResponse
+from .models import Book
+
+def cached_books(request):
+    # 1. Read from Redis, or query the database and save for 5 minutes
+    books = cache.get_or_set("book_list", lambda: list(Book.objects.values()), 300)
+    # 2. Send as JSON
+    return JsonResponse({"books": books})
+
 def home(request):
     books = Book.objects.select_related("category").order_by("title")
     search = request.GET.get("q", "")
